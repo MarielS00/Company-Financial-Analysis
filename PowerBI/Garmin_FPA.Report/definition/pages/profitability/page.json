@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "profitability",
+  "displayName": "Profitability Analysis",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "profitability_02",
+      "target": "profitability_09",
+      "type": "NoFilter"
+    },
+    {
+      "source": "profitability_02",
+      "target": "profitability_11",
+      "type": "NoFilter"
+    },
+    {
+      "source": "profitability_02",
+      "target": "profitability_12",
+      "type": "NoFilter"
+    }
+  ]
+}

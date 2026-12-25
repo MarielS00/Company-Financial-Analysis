@@ -1,0 +1,107 @@
+/// Company-level lines that are not reported by segment, US dollars. Real data.
+table CompanyResults
+	lineageTag: 1bf4dcfd-8a4c-57de-857b-cac8e5577ba8
+
+	column period_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fda58614-00dd-565f-97b3-1a6ab6b4a28f
+		summarizeBy: none
+		sourceColumn: period_id
+
+	column 'Research and Development'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0
+		lineageTag: 493a208f-e407-5b60-b770-e9dde8b5ca11
+		summarizeBy: none
+		sourceColumn: Research and Development
+
+	column SGA
+		dataType: decimal
+		isHidden
+		formatString: \$#,0
+		lineageTag: 5c410866-2d38-585c-a2c6-5aadeb6ecd00
+		summarizeBy: none
+		sourceColumn: SGA
+
+	column 'Net Income Amount'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0
+		lineageTag: 11419f3f-a1cf-5eb5-8a02-352e1a4164c6
+		summarizeBy: none
+		sourceColumn: Net Income Amount
+
+	column 'Operating Cash Flow Amount'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0
+		lineageTag: 4148371f-ac9e-5571-bbb9-55f60e076c10
+		summarizeBy: none
+		sourceColumn: Operating Cash Flow Amount
+
+	column Inventories
+		dataType: decimal
+		isHidden
+		formatString: \$#,0
+		lineageTag: 5846bb16-4602-5814-abd7-3a7894efa2b8
+		summarizeBy: none
+		sourceColumn: Inventories
+
+	column 'R&D Last Year'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0;-\$#,0;\$0
+		lineageTag: f842c17a-3add-5c67-bb53-ebe6adb75f3b
+		summarizeBy: none
+		sourceColumn: R&D Last Year
+
+	column 'SG&A Last Year'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0;-\$#,0;\$0
+		lineageTag: 4a85fb9f-d7b3-5bb1-a15a-29d7ed0f9454
+		summarizeBy: none
+		sourceColumn: SG&A Last Year
+
+	column 'Company Net Sales'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0;-\$#,0;\$0
+		lineageTag: 1e0ee8f1-45af-59d3-945b-6c6b1a57434e
+		summarizeBy: none
+		sourceColumn: Company Net Sales
+
+	partition CompanyResults = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        {"period_id", "Research and Development", "SGA", "Net Income Amount", "Operating Cash Flow Amount", "Inventories", "R&D Last Year", "SG&A Last Year", "Company Net Sales"},
+				        {
+				            {20221, 209006000, 224917000, 211592000, 185634000, 1339530000, null, null, 1172662000},
+				            {20222, 201518000, 234568000, 257873000, 79842000, 1454868000, null, null, 1240833000},
+				            {20223, 208692000, 222434000, 210848000, 154118000, 1533271000, null, null, 1140434000},
+				            {20224, 215712000, 262083000, 293272000, 368665000, 1515045000, null, null, 1306356000},
+				            {20231, 221485000, 234327000, 202327000, 279210000, 1478997000, 209006000, 224917000, 1147424000},
+				            {20232, 224394000, 250693000, 287939000, 273702000, 1402225000, 201518000, 234568000, 1320795000},
+				            {20233, 221572000, 236628000, 257243000, 357412000, 1439894000, 208692000, 222434000, 1277531000},
+				            {20234, 237245000, 286450000, 542125000, 465941000, 1345955000, 215712000, 262083000, 1482501000},
+				            {20241, 242535000, 261194000, 275961000, 435305000, 1302230000, 221485000, 234327000, 1381649000},
+				            {20242, 243151000, 277713000, 300630000, 255321000, 1319643000, 224394000, 250693000, 1506671000},
+				            {20243, 249162000, 264962000, 399111000, 257955000, 1505536000, 221572000, 236628000, 1586022000},
+				            {20244, 258752000, 305092000, 435734000, 483890000, 1473978000, 237245000, 286450000, 1822560000},
+				            {20251, 268120000, 283601000, 332769000, 420788000, 1581952000, 242535000, 261194000, 1535099000},
+				            {20252, 276663000, 318054000, 400822000, 173171000, 1788020000, 243151000, 277713000, 1814564000},
+				            {20253, 286464000, 303220000, 401615000, 485616000, 1887930000, 249162000, 264962000, 1770901000},
+				            {20254, 294984000, 349122000, 528681000, 553785000, 1772257000, 258752000, 305092000, 2124955000},
+				            {20261, 295818000, 314806000, 405078000, 535988000, 1850282000, 268120000, 283601000, 1753489000},
+				            {20262, 303940000, 342574000, 541920000, 403556000, 1966061000, 276663000, 318054000, 2022092000},
+				            {20263, 312916000, 333204000, 541661000, 393855000, 2251741000, 286464000, 303220000, 1986076000}
+				        }
+				    ),
+				    Typed = Table.TransformColumnTypes(Source, {{"period_id", Int64.Type}, {"Research and Development", Currency.Type}, {"SGA", Currency.Type}, {"Net Income Amount", Currency.Type}, {"Operating Cash Flow Amount", Currency.Type}, {"Inventories", Currency.Type}, {"R&D Last Year", Currency.Type}, {"SG&A Last Year", Currency.Type}, {"Company Net Sales", Currency.Type}})
+				in
+				    Typed

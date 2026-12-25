@@ -1,0 +1,36 @@
+/// Business segments as reported since January 2023.
+table Segment
+	lineageTag: 0b2c213f-4c11-5ca8-a5a4-1b7d510d1ee6
+
+	column segment_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e63ac99f-ed31-53ad-948e-34cb89c505d4
+		summarizeBy: none
+		sourceColumn: segment_id
+
+	column Segment
+		dataType: string
+		lineageTag: 288e6167-410e-57eb-8173-216e1dbad8c5
+		summarizeBy: none
+		sourceColumn: Segment
+		sortByColumn: segment_id
+
+	partition Segment = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        {"segment_id", "Segment"},
+				        {
+				            {1, "Fitness"},
+				            {2, "Outdoor"},
+				            {3, "Aviation"},
+				            {4, "Marine"},
+				            {5, "Auto OEM"}
+				        }
+				    ),
+				    Typed = Table.TransformColumnTypes(Source, {{"segment_id", Int64.Type}, {"Segment", type text}})
+				in
+				    Typed

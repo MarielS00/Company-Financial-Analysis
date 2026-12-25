@@ -1,0 +1,91 @@
+/// SIMULATED budget. Yearly totals follow Garmin guidance, the split is an assumption. Q4 2026 is left out because it has no actual results.
+table Budget
+	lineageTag: 5f22afc9-81f6-557b-bfaa-79661a5fc57f
+
+	column period_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f6e41565-0a31-5620-b755-8dac7d8bf972
+		summarizeBy: none
+		sourceColumn: period_id
+
+	column segment_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9fc00ae9-7b7d-5edc-9cf0-48cc9d8b74fa
+		summarizeBy: none
+		sourceColumn: segment_id
+
+	column 'Budget Net Sales'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0
+		lineageTag: 865417e2-6b2b-5213-81d7-da29065b4a6b
+		summarizeBy: none
+		sourceColumn: Budget Net Sales
+
+	column 'Budget Gross Profit Amount'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0
+		lineageTag: 3760990c-09d7-5252-b35a-38ba6107e2d8
+		summarizeBy: none
+		sourceColumn: Budget Gross Profit Amount
+
+	column 'Budget Operating Income Amount'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0
+		lineageTag: 18d4bd6e-28c2-51d2-ad02-9e9b7aadf26d
+		summarizeBy: none
+		sourceColumn: Budget Operating Income Amount
+
+	partition Budget = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        {"period_id", "segment_id", "Budget Net Sales", "Budget Gross Profit Amount", "Budget Operating Income Amount"},
+				        {
+				            {20251, 1, 370288000, 210350000, 72414000},
+				            {20251, 2, 395450000, 262116000, 114253000},
+				            {20251, 3, 234181000, 175609000, 55564000},
+				            {20251, 4, 352841000, 193558000, 93591000},
+				            {20251, 5, 139277000, 24529000, -18254000},
+				            {20252, 1, 462632000, 264822000, 114755000},
+				            {20252, 2, 475016000, 306901000, 144934000},
+				            {20252, 3, 235691000, 174248000, 53779000},
+				            {20252, 4, 294761000, 159582000, 63752000},
+				            {20252, 5, 158949000, 26209000, -12974000},
+				            {20253, 1, 500950000, 305940000, 158001000},
+				            {20253, 2, 568620000, 387326000, 223768000},
+				            {20253, 3, 220980000, 166443000, 47122000},
+				            {20253, 4, 240000000, 132204000, 40109000},
+				            {20253, 5, 182188000, 35639000, -1950000},
+				            {20254, 1, 582393000, 333265000, 170049000},
+				            {20254, 2, 679657000, 454346000, 269268000},
+				            {20254, 3, 255800000, 192620000, 68817000},
+				            {20254, 4, 271334000, 156201000, 53778000},
+				            {20254, 5, 178991000, 29690000, -10776000},
+				            {20261, 1, 419474000, 239004000, 83083000},
+				            {20261, 2, 478105000, 306891000, 138543000},
+				            {20261, 3, 243268000, 182475000, 51768000},
+				            {20261, 4, 348293000, 199698000, 93343000},
+				            {20261, 5, 184624000, 32294000, -10426000},
+				            {20262, 1, 660112000, 396000000, 212888000},
+				            {20262, 2, 534650000, 352430000, 170042000},
+				            {20262, 3, 271891000, 201562000, 68040000},
+				            {20262, 4, 326294000, 178387000, 67323000},
+				            {20262, 5, 185524000, 30189000, -11109000},
+				            {20263, 1, 655302000, 394026000, 208513000},
+				            {20263, 2, 542546000, 358211000, 182934000},
+				            {20263, 3, 262164000, 196392000, 65227000},
+				            {20263, 4, 291123000, 160918000, 52714000},
+				            {20263, 5, 179730000, 26758000, -18909000}
+				        }
+				    ),
+				    Typed = Table.TransformColumnTypes(Source, {{"period_id", Int64.Type}, {"segment_id", Int64.Type}, {"Budget Net Sales", Currency.Type}, {"Budget Gross Profit Amount", Currency.Type}, {"Budget Operating Income Amount", Currency.Type}})
+				in
+				    Typed

@@ -1,0 +1,263 @@
+/// All calculations of the report. No calculated columns are used.
+table 'Key Measures'
+	lineageTag: a0051c01-fe44-5e59-a168-1037500ea04c
+
+	/// Net sales.
+	measure 'Total Revenue' = SUM(SegmentResults[Net Sales])
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 1 Results
+		lineageTag: 3be368b8-da52-510f-b706-e93603b1b1c4
+
+	/// Sales left after the cost of the products.
+	measure 'Gross Profit' = SUM(SegmentResults[Gross Profit Amount])
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 1 Results
+		lineageTag: af374c1c-3cd7-5ecd-8baa-e5091b28943b
+
+	/// Profit from the business before interest and tax.
+	measure 'Operating Profit' = SUM(SegmentResults[Operating Income Amount])
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 1 Results
+		lineageTag: d178ec0e-63d2-5aab-b081-8a5d86f420b1
+
+	/// Profit after interest and tax. Reported for the company only, not by segment.
+	measure 'Net Income' = SUM(CompanyResults[Net Income Amount])
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 1 Results
+		lineageTag: f0d5e87c-fc96-50a2-9dca-ffbb722cf953
+
+	/// Direct cost of the products sold.
+	measure 'Cost of Goods Sold' = [Total Revenue] - [Gross Profit]
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 1 Results
+		lineageTag: 62e04790-99b2-5868-b4b5-bcc3f2921090
+
+	/// R&D plus SG&A.
+	measure 'Operating Expenses' = [Gross Profit] - [Operating Profit]
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 1 Results
+		lineageTag: 764d116f-31d6-5b33-9139-2569f9fa0d85
+
+	/// All costs above operating profit.
+	measure 'Total Expenses' = [Cost of Goods Sold] + [Operating Expenses]
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 1 Results
+		lineageTag: a1181503-4b79-53a5-81df-caf210f6147d
+
+	/// Research and development. Company level.
+	measure 'R&D Expense' = SUM(CompanyResults[Research and Development])
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 1 Results
+		lineageTag: a01e3c54-c0bc-5e68-84d2-f1406079e9fa
+
+	/// Selling, general and administrative, including advertising. Company level.
+	measure 'SG&A Expense' = SUM(CompanyResults[SGA])
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 1 Results
+		lineageTag: 82aa6d2c-40e7-5460-a708-71b90fc9fd9d
+
+	/// Net sales by region. Use only with the Region table.
+	measure 'Region Revenue' = SUM(RegionSales[Region Net Sales])
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 1 Results
+		lineageTag: 7543a792-9670-5072-a538-a2aaf5be8d80
+
+	/// Share of each sales dollar left after product cost.
+	measure 'Gross Margin %' = DIVIDE([Gross Profit], [Total Revenue])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Ratios
+		lineageTag: 9b0a3bbd-a11e-5b24-b842-1c08d03af4ea
+
+	/// Share of each sales dollar left after all operating costs.
+	measure 'Operating Margin %' = DIVIDE([Operating Profit], [Total Revenue])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Ratios
+		lineageTag: bede4b11-bc94-5075-a674-5d420cb223b7
+
+	/// Share of each sales dollar left after everything.
+	measure 'Net Margin %' = DIVIDE([Net Income], [Total Revenue])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Ratios
+		lineageTag: 07ca538b-aa2e-5607-9b70-8ec2a98d5f9a
+
+	/// Operating expenses for each dollar of sales. Lower is better.
+	measure 'Expense to Revenue Ratio' = DIVIDE([Operating Expenses], [Total Revenue])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Ratios
+		lineageTag: cb08b012-21ef-5efa-bc8e-0a6525763dd4
+
+	/// R&D for each dollar of sales.
+	measure 'R&D % of Revenue' = DIVIDE([R&D Expense], [Total Revenue])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Ratios
+		lineageTag: 58e15ae1-7a1d-5c38-b2f2-a082e0feeb3c
+
+	/// SG&A for each dollar of sales.
+	measure 'SG&A % of Revenue' = DIVIDE([SG&A Expense], [Total Revenue])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Ratios
+		lineageTag: d7929d4a-9d1d-5e8f-8b05-3abc41e6d665
+
+	/// Segment share of company sales. The company table is not linked to the segment table, so its total stays the same for every segment.
+	measure 'Revenue Share %' = DIVIDE([Total Revenue], SUM(CompanyResults[Company Net Sales]))
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Ratios
+		lineageTag: 84e6c4cb-4fa0-51ca-bf67-78f455549009
+
+	/// Sales in the same quarters one year earlier.
+	measure 'Previous Year Revenue' = SUM(SegmentResults[Net Sales Last Year])
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 3 Comparisons
+		lineageTag: 50d98a31-f97c-5adc-8efe-0b38ddb30b1d
+
+	/// Operating profit in the same quarters one year earlier.
+	measure 'Previous Year Operating Profit' = SUM(SegmentResults[Operating Income Last Year])
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 3 Comparisons
+		lineageTag: b39b2dcf-beb5-5404-a455-4f5a6b5eb92c
+
+	/// Operating expenses in the same quarters one year earlier.
+	measure 'Previous Year Operating Expenses' = SUM(SegmentResults[Gross Profit Last Year]) - SUM(SegmentResults[Operating Income Last Year])
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 3 Comparisons
+		lineageTag: 55a07195-f7b1-5f72-87e5-85d8679221de
+
+	/// R&D in the same quarters one year earlier.
+	measure 'Previous Year R&D' = SUM(CompanyResults[R&D Last Year])
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 3 Comparisons
+		lineageTag: 88540143-e978-5953-9cd4-bea98911ab56
+
+	/// SG&A in the same quarters one year earlier.
+	measure 'Previous Year SG&A' = SUM(CompanyResults[SG&A Last Year])
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 3 Comparisons
+		lineageTag: a9732015-1d37-5879-8210-fc9bc5ec6abb
+
+	/// Sales growth against the same quarters last year. Select one year at a time. 2022 is empty because the data starts there.
+	measure 'Revenue YoY Growth' = DIVIDE([Total Revenue] - [Previous Year Revenue], [Previous Year Revenue])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Comparisons
+		lineageTag: cf6a4a3e-971b-55f8-a78e-731d8e9891b6
+
+	/// Compare with Revenue YoY Growth. If it is higher, expenses are growing faster than sales.
+	measure 'Operating Expenses YoY Growth' = DIVIDE([Operating Expenses] - [Previous Year Operating Expenses], [Previous Year Operating Expenses])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Comparisons
+		lineageTag: 0ad06c86-4532-505d-aa31-3de9ab1d9659
+
+	/// R&D growth against the same quarters last year.
+	measure 'R&D YoY Growth' = DIVIDE([R&D Expense] - [Previous Year R&D], [Previous Year R&D])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Comparisons
+		lineageTag: f1809962-eca5-5d64-9d8e-e80d62b88867
+
+	/// SG&A growth against the same quarters last year.
+	measure 'SG&A YoY Growth' = DIVIDE([SG&A Expense] - [Previous Year SG&A], [Previous Year SG&A])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Comparisons
+		lineageTag: 8f85dd0e-3695-574a-b665-bd52320e59dd
+
+	/// Operating margin in the same quarters one year earlier.
+	measure 'Previous Year Operating Margin %' = DIVIDE([Previous Year Operating Profit], [Previous Year Revenue])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Comparisons
+		lineageTag: 00d6ebdb-604a-505f-bf9b-c7caf7eccb3c
+
+	/// Sales in the quarter before. Use it by quarter, not for a full year.
+	measure 'Previous Quarter Revenue' = SUM(SegmentResults[Net Sales Last Quarter])
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 3 Comparisons
+		lineageTag: e100efcf-a0d7-5827-bc42-6fa979adf969
+
+	/// Growth against the quarter before. Use it by quarter. Sales are seasonal, so read it together with YoY.
+	measure 'Revenue QoQ Growth' = DIVIDE([Total Revenue] - [Previous Quarter Revenue], [Previous Quarter Revenue])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Comparisons
+		lineageTag: ac85d489-efde-5066-9ad7-8e29f732e497
+
+	/// Sales of Q1 to Q3 in the selected year. Q3 is the latest quarter reported for 2026, so all years are compared on the same nine months.
+	measure 'YTD Revenue' = CALCULATE([Total Revenue], Period[Quarter] <= 3)
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 3 Comparisons
+		lineageTag: 2ae1f360-484d-54c9-9a55-05e969fc1db4
+
+	/// SIMULATED. Budgeted net sales.
+	measure 'Budget Revenue' = SUM(Budget[Budget Net Sales])
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 4 Budget (simulated)
+		lineageTag: 1ed62585-c516-58d3-9ed8-466ba7861682
+
+	/// SIMULATED. Budgeted operating profit.
+	measure 'Budget Operating Profit' = SUM(Budget[Budget Operating Income Amount])
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 4 Budget (simulated)
+		lineageTag: 77b4875c-0a37-5015-8ed2-4f232f52ec8b
+
+	/// Actual sales minus simulated budget. Empty for years without a budget. Select 2025 or 2026.
+	measure 'Budget Variance' = IF([Budget Revenue] > 0, [Total Revenue] - [Budget Revenue])
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 4 Budget (simulated)
+		lineageTag: 520e95f2-9d19-57c6-99e3-fd1439411a3a
+
+	/// Sales variance as a share of the simulated budget.
+	measure 'Budget Variance %' = DIVIDE([Budget Variance], [Budget Revenue])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4 Budget (simulated)
+		lineageTag: ca80b52e-8af5-5ab4-8861-3ca4e5b29deb
+
+	/// Actual operating profit minus simulated budget. Empty for years without a budget.
+	measure 'Operating Profit Variance' = IF([Budget Revenue] > 0, [Operating Profit] - [Budget Operating Profit])
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 4 Budget (simulated)
+		lineageTag: f2e4434a-a5a8-50a1-90ff-7c97c224adaa
+
+	/// ABS keeps the sign right when the budget is a loss, as in Auto OEM.
+	measure 'Operating Profit Variance %' = DIVIDE([Operating Profit Variance], ABS([Budget Operating Profit]))
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4 Budget (simulated)
+		lineageTag: 259521e5-2a8e-52bd-96c1-219111593ebb
+
+	/// Favorable when sales are at or above the simulated budget.
+	measure 'Sales Result' = IF([Budget Revenue] > 0, IF([Budget Variance] >= 0, "Favorable", "Unfavorable"))
+		displayFolder: 4 Budget (simulated)
+		lineageTag: 7f6200d1-2944-5938-8de8-d374f5224029
+
+	/// Favorable when operating profit is at or above the simulated budget.
+	measure 'Profit Result' = IF([Budget Revenue] > 0, IF([Operating Profit Variance] >= 0, "Favorable", "Unfavorable"))
+		displayFolder: 4 Budget (simulated)
+		lineageTag: a7adaf10-d780-5dd3-a1ca-740b56f26905
+
+	/// Cash produced by the business.
+	measure 'Operating Cash Flow' = SUM(CompanyResults[Operating Cash Flow Amount])
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 5 Cash
+		lineageTag: 440b555b-04f7-5008-ae68-7462e2e9cbdf
+
+	/// How much of operating profit became cash.
+	measure 'Cash to Profit %' = DIVIDE([Operating Cash Flow], [Operating Profit])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5 Cash
+		lineageTag: d1bac970-03de-5196-b801-51fc06454a9a
+
+	/// Inventory at the end of the latest quarter of the year. It is a balance, so quarters are never added together. Select one year at a time.
+	measure Inventory = CALCULATE(SUM(CompanyResults[Inventories]), Period[Latest Quarter of Year] = "Yes")
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 5 Cash
+		lineageTag: c82e0b9c-f640-503b-9676-76409023910d
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: aaf18f73-5e56-5917-a82b-acda990a1f34
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition 'Key Measures' = m
+		mode: import
+		source =
+				let
+				    Source = #table({"Placeholder"}, {}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Placeholder", type text}})
+				in
+				    Typed

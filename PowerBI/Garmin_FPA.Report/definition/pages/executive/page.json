@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "executive",
+  "displayName": "Executive Summary",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "executive_02",
+      "target": "executive_10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "executive_02",
+      "target": "executive_12",
+      "type": "NoFilter"
+    }
+  ]
+}

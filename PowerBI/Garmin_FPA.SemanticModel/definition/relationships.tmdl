@@ -1,0 +1,27 @@
+relationship c3e8ac78-91ca-5dcf-8a41-f95bf7ad3d67
+	fromColumn: SegmentResults.period_id
+	toColumn: Period.period_id
+
+relationship 8fef68c3-15ea-5437-b62e-df9d73d7d9c1
+	fromColumn: SegmentResults.segment_id
+	toColumn: Segment.segment_id
+
+relationship e3440f59-43fc-5e09-a664-04297cbf2c6f
+	fromColumn: CompanyResults.period_id
+	toColumn: Period.period_id
+
+relationship 8addc88e-5f11-5189-80ad-52e313e31c9a
+	fromColumn: RegionSales.period_id
+	toColumn: Period.period_id
+
+relationship 9f0b1ed3-b29a-55a3-8696-870250438739
+	fromColumn: RegionSales.region_id
+	toColumn: Region.region_id
+
+relationship ea9e9bbd-8b77-5eca-a0da-64e119922075
+	fromColumn: Budget.period_id
+	toColumn: Period.period_id
+
+relationship 03c475ed-2672-5556-8487-1a0a46308a33
+	fromColumn: Budget.segment_id
+	toColumn: Segment.segment_id
