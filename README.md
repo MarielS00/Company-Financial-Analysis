@@ -91,6 +91,6 @@ Screenshots from Power BI Desktop, with fiscal year 2026 (Q1 to Q3) selected.
 
 ## How AI was used
 
-I used an AI assistant (Claude) to collect the data, write the code and draft the documents. I approved the choice of company and the work plan, explained the logic of most of the queries, and drew conclusions from their results.
+I approved the company from a shortlist of five and the work plan, worked through the logic of most of the SQL queries, and drew business conclusions that are used in the management report. I also did a pivot table analysis of the Marine segment in Excel and had the DAX measures simplified to functions I know and can explain. I used an AI assistant (Claude) to find the data, write the code and draft the documents.
 
 *This is an educational project. It is not affiliated with Garmin and is not investment advice.*
