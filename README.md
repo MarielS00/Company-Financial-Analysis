@@ -78,19 +78,19 @@ Screenshots from Power BI Desktop, with fiscal year 2026 (Q1 to Q3) selected.
 
 | Folder | What is inside |
 | --- | --- |
-| `SQL/` | Database setup and 14 queries for SQL Server, each tied to a business question. JOIN, self join, HAVING, subqueries, LAG and LEAD, ranking, running totals |
+| `SQL/` | Database setup and 14 queries for SQL Server, each tied to a business question. JOIN, self join, HAVING, subqueries, LAG and LEAD, ranking, running totals. Also my own query on sales by region |
 | `Excel/` | Budget vs actual model with variance analysis, sales and margin effects, trends, pivot tables and peer comparison |
 | `PowerBI/` | Five-page report with 41 DAX measures. Open `Garmin_FPA.pbip` in Power BI Desktop. The measures are explained in [DAX_measures.md](PowerBI/DAX_measures.md) |
 | `Reports/` | Management report in Word and PDF |
 
 ## How to run
 
-1. In SQL Server Management Studio, run `01_create_and_load.sql`, then `03_simulated_budget.sql`, then the queries in `02_analysis_queries.sql` one at a time.
+1. In SQL Server Management Studio, run `01_create_and_load.sql`, then `03_simulated_budget.sql`, then the queries in `02_analysis_queries.sql` one at a time. `04_my_queries.sql` can be run after the first file.
 2. In Excel, change the yellow cells in the Budget_vs_Actual sheet to choose the year and quarter.
 3. In Power BI Desktop, open the `.pbip` file and select Refresh. The data is stored inside the project, so no connection is needed.
 
 ## How AI was used
 
-I approved the company from a shortlist of five and the work plan, worked through the logic of most of the SQL queries, and drew business conclusions that are used in the management report. I also did a pivot table analysis of the Marine segment in Excel and had the DAX measures simplified to functions I know and can explain. I used an AI assistant (Claude) to find the data, write the code and draft the documents.
+I approved the company from a shortlist of five and the work plan, worked through the logic of most of the SQL queries, and drew business conclusions that are used in the management report. I also did a pivot table analysis of the Marine segment in Excel and had the DAX measures simplified to functions I know and can explain. I wrote the sales by region query in `SQL/04_my_queries.sql` myself, and an AI assistant reviewed it. I used the assistant (Claude) to find the data, write the rest of the code and draft the documents.
 
 *This is an educational project. It is not affiliated with Garmin and is not investment advice.*
